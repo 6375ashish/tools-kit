@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter - ToolKit</title>
+    <link rel="stylesheet" href="public\css\style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-toolbox"></i> ToolKit</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="nav-link dropbtn active">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+                        <a href="background-remover.html"><i class="fas fa-image"></i> Image Background Remover</a>
+                        <a href="pdf-converter.html"><i class="fas fa-file-pdf"></i> PDF to Word Converter</a>
+                        <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+                        <a href="word-counter.html"><i class="fas fa-font"></i> Word Counter</a>
+                        <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+                        <a href="image-to-pdf.html"><i class="fas fa-file-image"></i> Image to PDF Converter</a>
+                    </div>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-file-image"></i> Image to PDF Converter</h1>
+            <p>Convert your images to PDF format easily</p>
+        </div>
+    </section>
+
+    <section class="container" style="padding: 3rem 0;">
+        <div class="tool-container">
+            <h2>Upload Images</h2>
+            
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Click to Upload Images</h3>
+                <p>Supports JPG, PNG, WEBP formats (Multiple images allowed)</p>
+                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+            </div>
+
+            <div id="imageList" style="margin: 2rem 0;"></div>
+
+            <div class="form-group">
+                <label><i class="fas fa-cog"></i> PDF Settings</label>
+                <select id="pageSize">
+                    <option value="a4">A4 (210 × 297 mm)</option>
+                    <option value="letter">Letter (216 × 279 mm)</option>
+                    <option value="legal">Legal (216 × 356 mm)</option>
+                    <option value="fit">Fit to Image</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-arrows-alt"></i> Image Orientation</label>
+                <select id="orientation">
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                    <option value="auto">Auto (Based on image)</option>
+                </select>
+            </div>
+
+            <button id="convertBtn" class="btn btn-primary" style="width: 100%; display: none;">
+                <i class="fas fa-file-pdf"></i> Convert to PDF
+            </button>
+
+            <div id="conversionProgress" style="display: none; margin: 1.5rem 0;">
+                <div class="spinner"></div>
+                <p style="text-align: center; margin-top: 1rem;">Creating your PDF...</p>
+            </div>
+
+            <button id="downloadBtn" class="btn btn-success" style="width: 100%; margin-top: 1rem; display: none;">
+                <i class="fas fa-download"></i> Download PDF
+            </button>
+
+            <div class="result-box" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> How to Use</h3>
+                <ul style="list-style-position: inside; line-height: 2;">
+                    <li>Upload one or more images</li>
+                    <li>Select PDF page size and orientation</li>
+                    <li>Click "Convert to PDF" button</li>
+                    <li>Wait for the conversion to complete</li>
+                    <li>Download your PDF file</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-toolbox"></i> ToolKit</h3>
+                    <p>Free online tools to make your life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li><a href="qr-code.html">QR Generator</a></li>
+                        <li><a href="background-remover.html">Background Remover</a></li>
+                        <li><a href="pdf-converter.html">PDF Converter</a></li>
+                        <li><a href="password-generator.html">Password Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@toolkit.com</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ToolKit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const { jsPDF } = window.jspdf;
+        let uploadedImages = [];
+
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+
+        uploadArea.addEventListener('click', () => imageInput.click());
+
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleImageUpload(e.target.files);
+            }
+        });
+
+        function handleImageUpload(files) {
+            uploadedImages = [];
+            const imageList = document.getElementById('imageList');
+            imageList.innerHTML = '';
+
+            Array.from(files).forEach((file, index) => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            uploadedImages.push({
+                                src: e.target.result,
+                                name: file.name,
+                                width: img.width,
+                                height: img.height
+                            });
+                            displayImageList();
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function displayImageList() {
+            const imageList = document.getElementById('imageList');
+            imageList.innerHTML = '<h3 style="margin-bottom: 1rem;"><i class="fas fa-images"></i> Uploaded Images</h3>';
+            
+            uploadedImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.style.cssText = 'display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 5px; margin-bottom: 0.5rem;';
+                div.innerHTML = `
+                    <img src="${img.src}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;">
+                    <div style="flex: 1;">
+                        <strong>${img.name}</strong><br>
+                        <small>${img.width} × ${img.height} pixels</small>
+                    </div>
+                    <span style="background: #4361ee; color: white; padding: 0.3rem 0.8rem; border-radius: 5px;">${index + 1}</span>
+                `;
+                imageList.appendChild(div);
+            });
+
+            document.getElementById('convertBtn').style.display = 'block';
+        }
+
+        document.getElementById('convertBtn').addEventListener('click', convertToPdf);
+        document.getElementById('downloadBtn').addEventListener('click', downloadPdf);
+
+        let pdfBlob = null;
+
+        function convertToPdf() {
+            if (uploadedImages.length === 0) {
+                alert('Please upload at least one image!');
+                return;
+            }
+
+            document.getElementById('convertBtn').style.display = 'none';
+            document.getElementById('conversionProgress').style.display = 'block';
+
+            setTimeout(() => {
+                const pageSize = document.getElementById('pageSize').value;
+                const orientationSetting = document.getElementById('orientation').value;
+
+                let pdf;
+                let isFirstPage = true;
+
+                uploadedImages.forEach((imgData) => {
+                    let orientation;
+                    if (orientationSetting === 'auto') {
+                        orientation = imgData.width > imgData.height ? 'landscape' : 'portrait';
+                    } else {
+                        orientation = orientationSetting;
+                    }
+
+                    if (isFirstPage) {
+                        if (pageSize === 'fit') {
+                            const widthInMm = imgData.width * 0.264583;
+                            const heightInMm = imgData.height * 0.264583;
+                            pdf = new jsPDF({
+                                orientation: orientation,
+                                unit: 'mm',
+                                format: [widthInMm, heightInMm]
+                            });
+                        } else {
+                            pdf = new jsPDF({
+                                orientation: orientation,
+                                unit: 'mm',
+                                format: pageSize
+                            });
+                        }
+                        isFirstPage = false;
+                    } else {
+                        if (pageSize === 'fit') {
+                            const widthInMm = imgData.width * 0.264583;
+                            const heightInMm = imgData.height * 0.264583;
+                            pdf.addPage([widthInMm, heightInMm], orientation);
+                        } else {
+                            pdf.addPage(pageSize, orientation);
+                        }
+                    }
+
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    
+                    pdf.addImage(imgData.src, 'JPEG', 0, 0, pageWidth, pageHeight);
+                });
+
+                pdfBlob = pdf.output('blob');
+                
+                document.getElementById('conversionProgress').style.display = 'none';
+                document.getElementById('downloadBtn').style.display = 'block';
+                
+                alert('PDF created successfully!');
+            }, 1500);
+        }
+
+        function downloadPdf() {
+            if (!pdfBlob) {
+                alert('Please convert images to PDF first!');
+                return;
+            }
+
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'images.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

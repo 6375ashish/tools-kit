@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Background Remover - ToolKit</title>
+    <link rel="stylesheet" href="PUBLIC/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .preview-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .preview-box {
+            text-align: center;
+        }
+
+        .preview-box img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-box h3 {
+            margin-bottom: 1rem;
+            color: #4361ee;
+        }
+
+        @media (max-width: 768px) {
+            .preview-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-toolbox"></i> ToolKit</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="nav-link dropbtn active">Services <i
+                            class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+                        <a href="background-remover.html"><i class="fas fa-image"></i> Image Background Remover</a>
+                        <a href="pdf-converter.html"><i class="fas fa-file-pdf"></i> PDF to Word Converter</a>
+                        <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+                        <a href="word-counter.html"><i class="fas fa-font"></i> Word Counter</a>
+                        <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+                        <a href="image-to-pdf.html"><i class="fas fa-file-image"></i> Image to PDF Converter</a>
+                    </div>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-image"></i> Image Background Remover</h1>
+            <p>Remove image backgrounds and customize with your preferred color</p>
+        </div>
+    </section>
+
+    <!-- Background Remover Tool -->
+    <section class="container" style="padding: 3rem 0;">
+        <div class="tool-container">
+            <h2>Upload Your Image</h2>
+
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Click to Upload or Drag & Drop</h3>
+                <p>Supports JPG, PNG, WEBP formats</p>
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="preview-container" id="previewContainer" style="display: none;">
+                <div class="preview-box">
+                    <h3><i class="fas fa-image"></i> Original Image</h3>
+                    <img id="originalImage" alt="Original">
+                </div>
+                <div class="preview-box">
+                    <h3><i class="fas fa-magic"></i> Processed Image</h3>
+                    <canvas id="processedCanvas"></canvas>
+                </div>
+            </div>
+
+            <div id="settingsSection" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fas fa-palette"></i> Background Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="bgColor" value="#ffffff">
+                        <span id="colorValue">#ffffff</span>
+                        <button id="transparentBg" class="btn btn-secondary">Transparent</button>
+                    </div>
+                </div>
+
+                <button id="removeBg" class="btn btn-primary" style="width: 100%; margin: 1rem 0;">
+                    <i class="fas fa-magic"></i> Remove Background
+                </button>
+
+                <div id="downloadSection" style="display: none;">
+                    <h3 style="margin: 2rem 0 1rem;"><i class="fas fa-download"></i> Download Options</h3>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-expand"></i> Select Quality/Resolution</label>
+                        <div class="quality-options">
+                            <div class="quality-option" data-width="720" data-height="480">
+                                <strong>480p</strong><br>720×480
+                            </div>
+                            <div class="quality-option" data-width="1280" data-height="720">
+                                <strong>720p</strong><br>1280×720
+                            </div>
+                            <div class="quality-option selected" data-width="1920" data-height="1080">
+                                <strong>1080p</strong><br>1920×1080
+                            </div>
+                            <div class="quality-option" data-width="2560" data-height="1440">
+                                <strong>2K</strong><br>2560×1440
+                            </div>
+                            <div class="quality-option" data-width="3840" data-height="2160">
+                                <strong>4K</strong><br>3840×2160
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="downloadImage" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-download"></i> Download Image
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-box" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> How to Use</h3>
+                <ul style="list-style-position: inside; line-height: 2;">
+                    <li>Upload your image by clicking or dragging</li>
+                    <li>Choose a background color or keep it transparent</li>
+                    <li>Click "Remove Background" to process</li>
+                    <li>Select your preferred quality/resolution</li>
+                    <li>Download the processed image</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-toolbox"></i> ToolKit</h3>
+                    <p>Free online tools to make your life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li><a href="qr-code.html">QR Generator</a></li>
+                        <li><a href="background-remover.html">Background Remover</a></li>
+                        <li><a href="pdf-converter.html">PDF Converter</a></li>
+                        <li><a href="password-generator.html">Password Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@toolkit.com</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ToolKit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Backend API Configuration
+        var API_URL = 'http://localhost:3000/api/tools';
+
+        // Global variables
+        var originalImg = null;
+        var originalFile = null;
+        var processedImageBlob = null;
+        var selectedQuality = { width: 1920, height: 1080 };
+        var useTransparentBg = false;
+        var selectedBgColor = '#ffffff';
+
+        var uploadArea = document.getElementById('uploadArea');
+        var imageInput = document.getElementById('imageInput');
+        var originalImage = document.getElementById('originalImage');
+        var previewContainer = document.getElementById('previewContainer');
+        var settingsSection = document.getElementById('settingsSection');
+        var processedCanvas = document.getElementById('processedCanvas');
+        var ctx = processedCanvas.getContext('2d');
+
+        // Upload area click
+        uploadArea.addEventListener('click', function () {
+            imageInput.click();
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            uploadArea.style.background = 'rgba(67, 97, 238, 0.1)';
+        });
+
+        uploadArea.addEventListener('dragleave', function () {
+            uploadArea.style.background = '';
+        });
+
+        uploadArea.addEventListener('drop', function (e) {
+            e.preventDefault();
+            uploadArea.style.background = '';
+            var file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleImageUpload(file);
+            }
+        });
+
+        // File input change
+        imageInput.addEventListener('change', function (e) {
+            if (e.target.files && e.target.files[0]) {
+                handleImageUpload(e.target.files[0]);
+            }
+        });
+
+        function handleImageUpload(file) {
+            originalFile = file;
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                originalImg = new Image();
+                originalImg.onload = function () {
+                    originalImage.src = e.target.result;
+                    previewContainer.style.display = 'grid';
+                    settingsSection.style.display = 'block';
+                    processedCanvas.width = originalImg.width;
+                    processedCanvas.height = originalImg.height;
+                    ctx.drawImage(originalImg, 0, 0);
+                };
+                originalImg.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Color picker update
+        document.getElementById('bgColor').addEventListener('input', function (e) {
+            document.getElementById('colorValue').textContent = e.target.value;
+            selectedBgColor = e.target.value;
+            useTransparentBg = false;
+        });
+
+        // Transparent background
+        document.getElementById('transparentBg').addEventListener('click', function () {
+            useTransparentBg = true;
+            document.getElementById('colorValue').textContent = 'Transparent';
+        });
+
+        // Quality option selection
+        document.querySelectorAll('.quality-option').forEach(function (option) {
+            option.addEventListener('click', function () {
+                document.querySelectorAll('.quality-option').forEach(function (opt) {
+                    opt.classList.remove('selected');
+                });
+                option.classList.add('selected');
+                selectedQuality = {
+                    width: parseInt(option.dataset.width),
+                    height: parseInt(option.dataset.height)
+                };
+            });
+        });
+
+        // Remove background using remove.bg API
+        document.getElementById('removeBg').addEventListener('click', function () {
+            if (!originalFile) {
+                alert('Please upload an image first!');
+                return;
+            }
+
+            // Show loading
+            var btn = document.getElementById('removeBg');
+            btn.innerHTML = '<div class="spinner" style="width: 20px; height: 20px; display: inline-block;"></div> Processing...';
+            btn.disabled = true;
+
+            // Prepare form data
+            var formData = new FormData();
+            formData.append('image', originalFile);
+            formData.append('size', 'auto');
+
+            // Add background color if not transparent
+            if (!useTransparentBg) {
+                formData.append('bg_color', selectedBgColor);
+            }
+
+            // Call backend API
+            fetch(API_URL + '/remove-background', {
+                method: 'POST',
+                body: formData
+            })
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('API request failed');
+                    }
+                    return response.blob();
+                })
+                .then(function (blob) {
+                    processedImageBlob = blob;
+
+                    // Display processed image
+                    var url = URL.createObjectURL(blob);
+                    var img = new Image();
+                    img.onload = function () {
+                        processedCanvas.width = img.width;
+                        processedCanvas.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+
+                        document.getElementById('downloadSection').style.display = 'block';
+                        btn.innerHTML = '<i class="fas fa-magic"></i> Remove Background';
+                        btn.disabled = false;
+                    };
+                    img.src = url;
+                })
+                .catch(function (error) {
+                    console.error('Error:', error);
+                    alert('Error removing background. Please try again.');
+                    btn.innerHTML = '<i class="fas fa-magic"></i> Remove Background';
+                    btn.disabled = false;
+                });
+        });
+
+        // Download image
+        document.getElementById('downloadImage').addEventListener('click', function () {
+            if (!processedImageBlob) {
+                alert('Please process an image first!');
+                return;
+            }
+
+            // Create download link
+            var url = URL.createObjectURL(processedImageBlob);
+            var link = document.createElement('a');
+            link.download = 'background_removed_' + selectedQuality.width + 'x' + selectedQuality.height + '.png';
+            link.href = url;
+            link.click();
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+
+</html>

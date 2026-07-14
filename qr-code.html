@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - ToolKit</title>
+    <link rel="stylesheet" href="public\css\style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        #qrcode img {
+            border: 10px solid #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-toolbox"></i> ToolKit</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="nav-link dropbtn active">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+                        <a href="background-remover.html"><i class="fas fa-image"></i> Image Background Remover</a>
+                        <a href="pdf-converter.html"><i class="fas fa-file-pdf"></i> PDF to Word Converter</a>
+                        <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+                        <a href="word-counter.html"><i class="fas fa-font"></i> Word Counter</a>
+                        <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+                        <a href="image-to-pdf.html"><i class="fas fa-file-image"></i> Image to PDF Converter</a>
+                    </div>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-qrcode"></i> QR Code Generator</h1>
+            <p>Generate QR codes for website links, text, numbers, and more</p>
+        </div>
+    </section>
+
+    <!-- QR Code Generator Tool -->
+    <section class="container" style="padding: 3rem 0;">
+        <div class="tool-container">
+            <h2>Generate Your QR Code</h2>
+            
+            <div class="form-group">
+                <label for="qrContent"><i class="fas fa-edit"></i> Enter Content</label>
+                <textarea id="qrContent" rows="4" placeholder="Enter website URL, text, number, or any content..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="qrSize"><i class="fas fa-expand"></i> QR Code Size</label>
+                <select id="qrSize">
+                    <option value="200">Small (200x200)</option>
+                    <option value="300" selected>Medium (300x300)</option>
+                    <option value="400">Large (400x400)</option>
+                    <option value="500">Extra Large (500x500)</option>
+                </select>
+            </div>
+
+            <button id="generateQR" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-qrcode"></i> Generate QR Code
+            </button>
+
+            <div id="qrcode"></div>
+
+            <button id="downloadQR" class="btn btn-success" style="width: 100%; display: none;">
+                <i class="fas fa-download"></i> Download QR Code
+            </button>
+
+            <div class="result-box" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> How to Use</h3>
+                <ul style="list-style-position: inside; line-height: 2;">
+                    <li>Enter your website URL, text, number, or any content</li>
+                    <li>Select the desired QR code size</li>
+                    <li>Click "Generate QR Code" button</li>
+                    <li>Download your QR code image</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-toolbox"></i> ToolKit</h3>
+                    <p>Free online tools to make your life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li><a href="qr-code.html">QR Generator</a></li>
+                        <li><a href="background-remover.html">Background Remover</a></li>
+                        <li><a href="pdf-converter.html">PDF Converter</a></li>
+                        <li><a href="password-generator.html">Password Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@toolkit.com</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ToolKit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let qrCodeGenerated = false;
+
+        document.getElementById('generateQR').addEventListener('click', function() {
+            const content = document.getElementById('qrContent').value.trim();
+            const size = parseInt(document.getElementById('qrSize').value);
+            
+            if (!content) {
+                alert('Please enter some content for the QR code!');
+                return;
+            }
+
+            // Clear previous QR code
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            // Generate new QR code
+            try {
+                new QRCode(qrContainer, {
+                    text: content,
+                    width: size,
+                    height: size,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                document.getElementById('downloadQR').style.display = 'block';
+                qrCodeGenerated = true;
+            } catch (error) {
+                alert('Error generating QR code. Please try again.');
+                console.error(error);
+            }
+        });
+
+        document.getElementById('downloadQR').addEventListener('click', function() {
+            if (!qrCodeGenerated) {
+                alert('Please generate a QR code first!');
+                return;
+            }
+
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            if (qrCanvas) {
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = qrCanvas.toDataURL('image/png');
+                link.click();
+            }
+        });
+    </script>
+</body>
+</html>

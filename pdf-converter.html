@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Word/Excel Converter - ToolKit</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+    .format-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+    .format-option {
+        padding: 1.5rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .format-option:hover,
+    .format-option.selected {
+        border-color: #4361ee;
+        background: rgba(67, 97, 238, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.15);
+    }
+    .format-option i {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+    }
+    .format-option h4 {
+        margin-bottom: 0.3rem;
+    }
+    .format-option p {
+        font-size: 0.9rem;
+        color: #6b7280;
+    }
+</style>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-toolbox"></i> ToolKit</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="services.html" class="nav-link dropbtn active">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+                        <a href="background-remover.html"><i class="fas fa-image"></i> Image Background Remover</a>
+                        <a href="pdf-converter.html"><i class="fas fa-file-pdf"></i> PDF to Word Converter</a>
+                        <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+                        <a href="word-counter.html"><i class="fas fa-font"></i> Word Counter</a>
+                        <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+                        <a href="image-to-pdf.html"><i class="fas fa-file-image"></i> Image to PDF Converter</a>
+                    </div>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-file-pdf"></i> PDF to Word/Excel Converter</h1>
+            <p>Convert your PDF documents to Word or Excel format using powerful API</p>
+        </div>
+    </section>
+
+    <!-- Converter Tool -->
+    <section class="container" style="padding: 3rem 0;">
+        <div class="tool-container">
+            <h2>Upload Your PDF File</h2>
+
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 4rem; color: #4361ee; margin-bottom: 1rem;"></i>
+                <h3>Click to Upload PDF</h3>
+                <p>or drag and drop your file here</p>
+                <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+            </div>
+
+            <!-- File Info -->
+            <div id="fileInfo" style="display: none; margin-top: 1.5rem; padding: 1rem; background: #f0f9ff; border-radius: 8px;">
+                <p><i class="fas fa-file-pdf" style="color: #ef4444;"></i> <strong>File:</strong> <span id="fileName"></span></p>
+                <p style="margin-top: 0.5rem;"><i class="fas fa-hdd" style="color: #4361ee;"></i> <strong>Size:</strong> <span id="fileSize"></span></p>
+            </div>
+
+            <!-- Format Selection -->
+            <div id="formatSection" style="display: none; margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-cog"></i> Select Output Format</h3>
+                
+                <div class="format-options">
+                    <div class="format-option selected" id="wordOption" onclick="selectFormat('docx')">
+                        <i class="fas fa-file-word" style="color: #2563eb;"></i>
+                        <h4>Microsoft Word</h4>
+                        <p>.DOCX Format</p>
+                    </div>
+                    
+                    <div class="format-option" id="excelOption" onclick="selectFormat('xlsx')">
+                        <i class="fas fa-file-excel" style="color: #059669;"></i>
+                        <h4>Microsoft Excel</h4>
+                        <p>.XLSX Format</p>
+                    </div>
+                </div>
+
+                <button id="convertBtn" class="btn btn-primary" style="width: 100%;" onclick="convertFile()">
+                    <i class="fas fa-sync-alt"></i> Convert PDF
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div id="loadingSection" style="display: none; margin-top: 2rem; text-align: center;">
+                <div class="spinner" style="margin: 0 auto;"></div>
+                <p style="margin-top: 1rem; color: #4361ee; font-weight: 600;">Uploading and converting your PDF...</p>
+                <p style="color: #6b7280; font-size: 0.9rem;">This may take a few moments</p>
+            </div>
+
+            <!-- Success -->
+            <div id="successSection" style="display: none; margin-top: 2rem;">
+                <div style="background: #d1fae5; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #059669;"></i>
+                    <h3 style="margin-top: 1rem; color: #059669;">Conversion Successful!</h3>
+                    <p style="color: #065f46; margin-top: 0.5rem;">Your file is ready to download</p>
+                </div>
+
+                <a id="downloadLink" class="btn btn-success" style="width: 100%; margin-top: 1.5rem; display: inline-block; text-decoration: none;">
+                    <i class="fas fa-download"></i> Download File
+                </a>
+
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="resetConverter()">
+                    <i class="fas fa-redo"></i> Convert Another PDF
+                </button>
+            </div>
+
+            <!-- Instructions -->
+            <div style="margin-top: 2rem; padding: 1.5rem; background: #f9fafb; border-radius: 8px;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> How It Works</h3>
+                <ol style="line-height: 2; padding-left: 1.5rem;">
+                    <li>Upload your PDF file</li>
+                    <li>Select output format (Word or Excel)</li>
+                    <li>Click "Convert PDF" button</li>
+                    <li>Wait for the conversion to complete</li>
+                    <li>Download your converted file</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-toolbox"></i> ToolKit</h3>
+                    <p>Free online tools to make your life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li><a href="qr-code.html">QR Generator</a></li>
+                        <li><a href="background-remover.html">Background Remover</a></li>
+                        <li><a href="pdf-converter.html">PDF Converter</a></li>
+                        <li><a href="password-generator.html">Password Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@toolkit.com</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ToolKit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="public/js/main.js"></script>
+    <script>
+        // Backend API Configuration
+        var API_URL = 'http://localhost:3000/api/tools';
+       
+
+        // Global variables
+        var selectedFile = null;
+        var selectedFormat = 'docx';
+
+        // Upload area elements
+        var uploadArea = document.getElementById('uploadArea');
+        var pdfInput = document.getElementById('pdfInput');
+
+        // Click to upload
+        uploadArea.addEventListener('click', function() {
+            pdfInput.click();
+        });
+
+        // File input change
+        pdfInput.addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.style.background = 'rgba(67, 97, 238, 0.1)';
+            uploadArea.style.borderColor = '#4361ee';
+        });
+
+        uploadArea.addEventListener('dragleave', function() {
+            uploadArea.style.background = '';
+            uploadArea.style.borderColor = '';
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.style.background = '';
+            uploadArea.style.borderColor = '';
+            
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                var file = e.dataTransfer.files[0];
+                if (file.type === 'application/pdf') {
+                    handleFileSelect(file);
+                } else {
+                    alert('Please select a valid PDF file.');
+                }
+            }
+        });
+
+        // Handle file selection
+        function handleFileSelect(file) {
+            selectedFile = file;
+            
+            // Display file info
+            document.getElementById('fileName').textContent = file.name;
+            
+            var fileSize = file.size;
+            var sizeText = '';
+            if (fileSize < 1024) {
+                sizeText = fileSize + ' bytes';
+            } else if (fileSize < 1024 * 1024) {
+                sizeText = (fileSize / 1024).toFixed(2) + ' KB';
+            } else {
+                sizeText = (fileSize / (1024 * 1024)).toFixed(2) + ' MB';
+            }
+            document.getElementById('fileSize').textContent = sizeText;
+            
+            // Show file info and format selection
+            document.getElementById('fileInfo').style.display = 'block';
+            document.getElementById('formatSection').style.display = 'block';
+            
+            // Hide previous results
+            document.getElementById('successSection').style.display = 'none';
+        }
+
+        // Select format
+        function selectFormat(format) {
+            selectedFormat = format;
+            
+            // Update UI
+            document.getElementById('wordOption').classList.remove('selected');
+            document.getElementById('excelOption').classList.remove('selected');
+            
+            if (format === 'docx') {
+                document.getElementById('wordOption').classList.add('selected');
+            } else {
+                document.getElementById('excelOption').classList.add('selected');
+            }
+        }
+
+        // Convert file using API
+        async function convertFile() {
+            if (!selectedFile) {
+                alert('Please upload a PDF file first.');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('formatSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+
+            try {
+                // Create form data
+                var formData = new FormData();
+                formData.append('file', selectedFile);
+                formData.append('StoreFile', 'true');
+
+                // Call backend API
+                var response = await fetch(API_URL + '/convert-pdf?format=' + selectedFormat, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                var data = await response.json();
+
+                if (data.Files && data.Files.length > 0) {
+                    // Success - get download URL
+                    var downloadUrl = data.Files[0].Url;
+                    
+                    // Show success section
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('successSection').style.display = 'block';
+                    
+                    // Set download link
+                    var downloadLink = document.getElementById('downloadLink');
+                    downloadLink.href = downloadUrl;
+                    downloadLink.download = selectedFile.name.replace('.pdf', '.' + selectedFormat);
+                } else {
+                    throw new Error('Conversion failed');
+                }
+            } catch (error) {
+                console.error('Conversion error:', error);
+                alert('Error converting file. Please try again.');
+                
+                // Reset UI
+                document.getElementById('loadingSection').style.display = 'none';
+                document.getElementById('formatSection').style.display = 'block';
+            }
+        }
+
+        // Reset converter
+        function resetConverter() {
+            selectedFile = null;
+            
+            document.getElementById('pdfInput').value = '';
+            document.getElementById('fileInfo').style.display = 'none';
+            document.getElementById('formatSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
